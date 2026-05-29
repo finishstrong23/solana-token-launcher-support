@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a reproducible bug in the unmodified template.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please confirm the bug happens in the unmodified template before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: Template version
+      description: Check package.json or CHANGELOG.md.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License type
+      options:
+        - Regular
+        - Extended
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, starting from a clean checkout if possible.
+      placeholder: |
+        1. Run npm install
+        2. Run npm run dev
+        3. Open /launch
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error message
+      description: Copy-paste the exact terminal or browser console error. Do not paraphrase.
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Node version:
+        - npm version:
+        - Browser:
+        - Wallet:
+        - Network: Devnet / Mainnet
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I reproduced this in the unmodified template.
+          required: true
+        - label: I searched existing issues.
+          required: true
+        - label: I did not paste private keys, seed phrases, JWTs, or `.env.local` contents.
+          required: true

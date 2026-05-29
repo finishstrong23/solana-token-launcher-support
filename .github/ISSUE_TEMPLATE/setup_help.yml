@@ -1,0 +1,60 @@
+name: Setup help
+description: Get help running the template locally or deploying it.
+title: "[Setup]: "
+labels: ["setup"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for install, local dev, build, or deployment issues. First check `docs/01-SETUP.md` and `docs/05-TROUBLESHOOTING.md`.
+  - type: input
+    id: version
+    attributes:
+      label: Template version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where are you stuck?
+      description: Reference the setup/deployment guide section if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Failing command or step
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full command output or error
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Node version:
+        - npm version:
+        - Browser:
+        - Deployment target, if any:
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I read `docs/01-SETUP.md`.
+          required: true
+        - label: I searched `docs/05-TROUBLESHOOTING.md` for my exact error.
+          required: true
+        - label: I did not paste private keys, seed phrases, JWTs, or `.env.local` contents.
+          required: true
